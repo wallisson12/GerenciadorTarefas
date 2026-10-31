@@ -12,7 +12,8 @@ class GuestMiddleware {
      */
     public static function handle(){
         if(!is_null(SessionManager::obter("usuario"))){
-            header('Location: home/index');
+            header('Location: /home/index');
+            exit();
         }   
     }
 

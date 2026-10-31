@@ -19,6 +19,31 @@ require_once 'src/Model/Usuario/UsuarioFilters.php';
  * Classe UsuarioDAO
  */
 class UsuarioDAO implements UsuarioInterfaceDAO{
+
+    /**
+     * Busca um usuario ativo pelo username exato.
+     *
+     * @param string $sUserName
+     * @return Usuario|null
+     */
+    public function findByUsername(string $sUserName): ?Usuario {
+        $sSql = "SELECT * FROM users usr
+                 WHERE usr.username = ? AND usr.status = ?
+                 LIMIT 1";
+        $aParam = [$sUserName, BooleanEnum::NAO];
+
+        try{
+            $aaUsuario = DataBase::getInstance()->query($sSql, $aParam);
+        }catch(PDOException $oException){
+            throw new PDOException("Erro ao buscar o usuario pelo username");
+        }
+
+        if(empty($aaUsuario)){
+            return null;
+        }
+
+        return UsuarioFactory::create($aaUsuario[0]);
+    }
     
     /*
     * Busca um usuario por seu id

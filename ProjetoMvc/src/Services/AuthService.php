@@ -11,13 +11,11 @@ require_once 'src/Utils/Managers/SessionManager.php';
  */
 class AuthService{
 
+    /** @var UsuarioService $oUsuarioService */
     private $oUsuarioService;
 
-    public function __construct()
-    {
-        $this->oUsuarioService = new UsuarioService(
-            DAOFactory::getDAOFactory()->getUsuarioDAO()
-        );
+    public function __construct() {
+        $this->oUsuarioService = new UsuarioService();
     }
 
     /**
@@ -31,18 +29,14 @@ class AuthService{
             throw new InvalidArgumentException("Login ou senha inválido(s)");
         }
 
-        $iNumeroUsuariosEncontrados = $this->oUsuarioService->verificarExistenciaUsuarioByUserName($sUsername);
-
-        if($iNumeroUsuariosEncontrados == 0){
-            throw new Exception("Usuário não existe");
-        }
-
         $oUsuario = $this->oUsuarioService->buscarPorUsername($sUsername);
 
         if(!password_verify($sSenha,$oUsuario->getSenhaCriptografada())){
             throw new InvalidArgumentException("Usuario ou Senha Inválidos!");
         }
 
+        SessionManager::iniciarSessao();
+        session_regenerate_id(true);
         SessionManager::definir("usuario",$oUsuario);
     }
 }

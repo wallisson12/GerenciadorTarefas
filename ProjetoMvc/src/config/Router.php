@@ -9,6 +9,7 @@ use src\middlewares\AuthMiddleware;
 use src\middlewares\GuestMiddleware;
 
 require_once 'src/controllers/HomeController.php';
+require_once 'src/controllers/CardController.php';
 require_once 'src/controllers/UsuarioController.php';
 require_once 'src/controllers/LoginController.php';
 require_once 'src/controllers/NotFoundController.php';

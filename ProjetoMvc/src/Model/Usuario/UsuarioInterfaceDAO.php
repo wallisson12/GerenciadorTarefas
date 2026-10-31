@@ -10,6 +10,15 @@ use Model\Usuario\UsuarioFilters;
 interface UsuarioInterfaceDAO{
 
     /*
+    * Busca um usuario pelo username
+    *
+    * @param string $sUserName
+    * @return Usuario|null
+    */
+    public function findByUsername(string $sUserName): ?Usuario;
+
+
+    /*
     * Busca um usuario por id
     *
     * @author Wallisson

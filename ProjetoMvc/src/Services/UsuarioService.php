@@ -95,15 +95,13 @@ class UsuarioService{
             throw new InvalidArgumentException("Nome do usuario inválido");
         }
 
-        $oUsuarioFilters = new UsuarioFilters();
-        $oUsuarioFilters->setNomeUsuario($sUserName);
-        $aoUsuarios = $this->oUsuarioDAO->findByFilters($oUsuarioFilters);
+        $oUsuario = $this->oUsuarioDAO->findByUsername($sUserName);
 
-        if(count($aoUsuarios) == 0){
+        if(is_null($oUsuario)){
             throw new Exception("Usuário não encontrado");
         }
 
-        return $aoUsuarios[0];
+        return $oUsuario;
     }
 
     /**

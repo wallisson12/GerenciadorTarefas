@@ -2,7 +2,12 @@
 
 namespace Model\Card;
 
+use DAO\DAOFactory;
+use Model\Card\CardDAO;
 use BooleanEnum;
+
+require_once 'src/DAO/DAOFactory.php';
+require_once 'src/Model/Card/CardDAO.php';
 
 /**
  * Classe Card
@@ -18,6 +23,9 @@ class Card {
 	/* @var array $aPosts */
 	private $aPosts;
 
+	/* @var int $iUsuarioId */
+	private $iUsuarioId;
+
 	/* @var int $iDeletado */
 	private $iDeletado;
 
@@ -25,9 +33,11 @@ class Card {
 	 * Construtor
 	 *
 	 * @param string $sTitulo
+	 * @param int $iUsuarioId
 	 */
-	public function __construct(string $sTitulo) {
+	public function __construct(string $sTitulo, int $iUsuarioId) {
 		$this->sTitulo = $sTitulo;
+		$this->iUsuarioId = $iUsuarioId;
 		$this->aPosts = [];
 		$this->iDeletado = BooleanEnum::NAO;
 	}
@@ -63,11 +73,30 @@ class Card {
 	}
 
 	/**
+	 * Define o título do card
+	 *
+	 * @param string $sTitulo
+	 * @return void
+	 */
+	public function setTitulo(string $sTitulo): void {
+		$this->sTitulo = $sTitulo;
+	}
+
+	/**
+	 * Retorna o ID do usuário dono do card
+	 *
+	 * @return int
+	 */
+	public function getUsuarioId(): int {
+		return $this->iUsuarioId;
+	}
+
+	/**
 	 * Retorna se o card está marcado como deletado
 	 *
-	 * @return bool
+	 * @return int
 	 */
-	public function getDeletado(): bool {
+	public function getDeletado(): int {
 		return $this->iDeletado;
 	}
 
@@ -90,16 +119,27 @@ class Card {
 		$this->aPosts = $aPosts;
 	}
 
-	public function cadastrar(): void{
 
+	/**
+	 * Responsavel por cadastrar o card
+	 */
+	public function cadastrar(): void {
+		DAOFactory::getDAOFactory()->getCardDAO()->cadastrar($this);
 	}
 
+	/**
+	 * Responsavel por atualizar o card
+	 */
 	public function atualizar(): void{
-
+		DAOFactory::getDAOFactory()->getCardDAO()->atualizar($this);
 	}
 
+	/**
+	 * Responsavel por deletar o card
+	 */
 	public function deletar(): void{
-
+		$this->iDeletado = BooleanEnum::SIM;
+		DAOFactory::getDAOFactory()->getCardDAO()->deletar($this);
 	}
 
 }
