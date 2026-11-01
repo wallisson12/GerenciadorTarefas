@@ -55,6 +55,7 @@ class SessionManager{
      */
     public static function destroySession() : void {
         self::iniciarSessao();
+        $_SESSION = [];
         session_destroy();
     }
 

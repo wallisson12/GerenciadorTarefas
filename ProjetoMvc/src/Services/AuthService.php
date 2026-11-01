@@ -1,17 +1,21 @@
 <?php
 
+use DAO\DAOFactory;
+
+require_once 'src/DAO/DAOFactory.php';
+require_once 'src/Services/UsuarioService.php';
+require_once 'src/Utils/Managers/SessionManager.php';
+
 /**
  * Responsavel por centralizar a regra de negocio da autenticacao
  */
 class AuthService{
 
+    /** @var UsuarioService $oUsuarioService */
     private $oUsuarioService;
 
-    public function __construct()
-    {
-        $this->oUsuarioService = new UsuarioService(
-            DAOFactory::getDAOFactory()->getUsuarioDAO()
-        );
+    public function __construct() {
+        $this->oUsuarioService = new UsuarioService();
     }
 
     /**
@@ -27,14 +31,12 @@ class AuthService{
 
         $oUsuario = $this->oUsuarioService->buscarPorUsername($sUsername);
 
-        if(is_null($oUsuario)){
-            throw new Exception("Usuário não existe");
-        }
-
         if(!password_verify($sSenha,$oUsuario->getSenhaCriptografada())){
             throw new InvalidArgumentException("Usuario ou Senha Inválidos!");
         }
 
+        SessionManager::iniciarSessao();
+        session_regenerate_id(true);
         SessionManager::definir("usuario",$oUsuario);
     }
 }
