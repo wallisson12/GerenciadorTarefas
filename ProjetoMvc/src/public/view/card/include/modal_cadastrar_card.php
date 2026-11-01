@@ -1,7 +1,7 @@
 <?php
   /** @var Usuario $oUsuario */
 ?>
-<div id="modal_form" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden">
+<div id="modal_form_cadastrar_card" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden">
   <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
     <div class="mb-5 flex items-center justify-between">
       <h2 class="text-xl font-bold text-gray-800">Cadastrar Card</h2>

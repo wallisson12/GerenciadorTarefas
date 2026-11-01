@@ -21,7 +21,7 @@ class CardFactory {
             );
 
         if(!empty($aDados['id'])){
-            $oCard->setId($aDados['id']);
+            $oCard->setId((int)$aDados['id']);
         }
 
         return $oCard;

@@ -7,6 +7,7 @@ use Mensagens;
 use CardService;
 use SessionManager;
 use View;
+use Model\Card\CardFilters;
 
 require_once 'src/Model/Card/Card.php';
 require_once 'src/Model/Card/CardDAOInterface.php';
@@ -39,6 +40,7 @@ class CardController {
 	 * Responsavel por carregar a modal de cadastro de card
 	 * 
 	 * @param array $aDados
+	 * @return void
 	 */
 	public function abrirModalCadastrarCard(array $aDados = []) : void {
 		try{
@@ -54,13 +56,46 @@ class CardController {
 		}
 	}
 
-	public function indexEditar(array $aDados = []) : void {
-		//Vai abrir a modal para editar um card existente
+	/**
+	 * Responsavel por carregar a modal de edicao do card
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
+	public function abrirModalEditarCard(array $aDados = []) : void {
+		try{
+			$oCard = $this->oCardService->getCard($aDados);
+			$oView = new View("src/public/view/card/include/modal_editar_card.php");
+			$oView->adicionarDado("oCard", $oCard);
+			$oView->render();
+		}catch (Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+		}
 	}
 
 
+	/**
+	 * Responsavel por listar os cards por requisicao ajax
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
 	public function listarAjax(array $aDados = []) : void {
-		//Vai listar os cards existentes
+		try{
+			$oUsuario = SessionManager::obter("usuario");
+			if(!$oUsuario instanceof \Model\Usuario\Usuario){
+				throw new Exception("Usuário autenticado não encontrado na sessão");
+			}
+			$aDados['usuario_id'] = $oUsuario->getId();
+			$oCardFilters = CardFilters::createFromArray($aDados);
+			$aoCards = $this->oCardService->listarCards($oCardFilters);
+			$oView = new View("src/public/view/card/listarCards.php");
+			$oView->adicionarDado("aoCards", $aoCards);
+			$oView->render();
+		}catch(Exception $oExcecao){
+			http_response_code(500);
+			echo "Não foi possível carregar os cards.";
+		}
 	}
 
 	public function cadastrar(array $aDados = []) : void {
@@ -74,21 +109,37 @@ class CardController {
 		}
 	}
 
+	/**
+	 * Responsavel por atualizar um card
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
 	public function atualizar(array $aDados = []) : void {
-		//Atualizar um card existente
 		try {
-
+			$this->oCardService->atualizarCard($aDados);
+			Mensagens::success("Card atualizado com sucesso!");
+			header('Location: /home/index');
 		}catch (Exception $oExcecao){
-			//Tratar exceção
+			Mensagens::error($oExcecao->getMessage());
+			header('Location: /home/index');
 		}
 	}
 
+	/**
+	 * Responsavel por deletar um card
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
 	public function deletar(array $aDados = []) : void {
-		//Deletar um card existente e todos os posts relacionados a ele
 		try {
-
+			$this->oCardService->deletarCard($aDados);
+			Mensagens::success("Card deletado com sucesso!");
+			header('Location: /home/index');
 		}catch (Exception $oExcecao){
-			//Tratar exceção
+			Mensagens::error($oExcecao->getMessage());
+			header('Location: /home/index');
 		}
 	}
 }

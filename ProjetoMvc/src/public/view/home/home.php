@@ -16,15 +16,54 @@
 	</header>
 </div>
 
-<!-- Dashboard do TaskFlow, é aqui que vai ter os cards e posts -->
 <div id="modal_cadastrar_card"></div>
+<div id="modal_editar_card"></div>
+
+<div id="modal_confirmar_exclusao_card" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4">
+	<div class="w-full max-w-sm rounded-xl bg-gray-900 p-6 shadow-2xl ring-1 ring-white/10">
+		<div class="mb-4 flex items-start gap-3">
+			<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-900/50 text-xl text-red-300">
+				&#9888;
+			</div>
+			<div>
+				<h2 class="text-lg font-bold text-white">Excluir card?</h2>
+				<p class="mt-1 text-sm text-gray-400">
+					Todos os posts associados a este card serão permanentemente excluídos.
+				</p>
+				<p class="mt-2 text-sm text-gray-400">
+					Essa ação não poderá ser desfeita.
+				</p>
+			</div>
+		</div>
+
+		<p class="mb-6 rounded-lg bg-gray-800 px-3 py-2 text-sm text-gray-200">
+			Card: <strong id="titulo_card_exclusao" class="break-words"></strong>
+		</p>
+
+		<div class="flex justify-end gap-3">
+			<button type="button" id="cancelar_exclusao_card" class="rounded-lg bg-gray-700 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-gray-600">
+				Cancelar
+			</button>
+			<button type="button" id="confirmar_exclusao_card" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-500">
+				Excluir card
+			</button>
+		</div>
+	</div>
+</div>
+
 <div class="mt-10 ml-7">
 	<button type="button" id="btnCadastrarCard" class="inline-flex items-center gap-3 bg-black/20 hover:bg-black/50 text-white font-bold py-4 px-16 rounded-full">
 	  <span class="text-4xl leading-none">+</span>
 	  <span>Adicionar Card</span>
 	</button>
-
 </div>
+
+<!-- Dashboard do TaskFlow, é aqui que vai ter os cards e posts -->
+<main id="lista_cards" class="mt-8 min-h-[26rem] overflow-x-auto px-7 pb-8">
+	<div class="flex min-h-[24rem] items-center justify-center text-gray-300">
+		<span>Carregando cards...</span>
+	</div>
+</main>
 
 <?php 
 	$oViewFooter = new View("src/public/view/layouts/footer.php");
