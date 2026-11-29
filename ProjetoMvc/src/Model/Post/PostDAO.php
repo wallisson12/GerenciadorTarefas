@@ -4,6 +4,7 @@ namespace Model\Post;
 use PDOException;
 use src\config\DataBase;
 use Exception;
+use BooleanEnum;
 
 /**
  * Classe PostDAO
@@ -35,8 +36,48 @@ class PostDAO implements PostDAOInterface {
 		return PostFactory::create($aPost[0]);
 	}
 
+	/**
+	 * Responsavel por buscar posts com filtros
+	 *
+	 * @param PostFilters $oPostFilters
+	 * @return array
+	 */
 	public function findByFilters(PostFilters $oPostFilters): array{
-		return [];
+		$sSql = "SELECT * FROM posts pts
+				WHERE pts.deletado = ?";
+
+		$aParam = [BooleanEnum::NAO];
+
+		if(!empty($oPostFilters->getTitulo())){
+			$sSql .= " AND pts.titulo LIKE ?";
+			$aParam[] = "%{$oPostFilters->getTitulo()}%";
+		}
+
+		if(!empty($oPostFilters->getConteudo())){
+			$sSql .= " AND pts.conteudo LIKE ?";
+			$aParam[] = "%{$oPostFilters->getConteudo()}%";
+		}
+
+		if(!empty($oPostFilters->getIdCard())){
+			$sSql .= " AND pts.card_id = ?";
+			$aParam[] = $oPostFilters->getIdCard();
+		}
+
+		$sSql .= " ORDER BY pts.id DESC";
+
+		try{
+			$aaPosts = DataBase::getInstance()->query($sSql,$aParam);
+		}catch(PDOException $oException){
+			throw new PDOException("Ocorreu um erro ao buscar os posts: {$oException->getMessage()}");
+		}
+
+		$aoPosts = [];
+
+		foreach($aaPosts as $aPost){
+			$aoPosts[] = PostFactory::create($aPost);
+		}
+
+		return $aoPosts;
 	}
 
 	/**
@@ -46,7 +87,25 @@ class PostDAO implements PostDAOInterface {
 	 * @throws Exception
 	 */
 	public function cadastrar(Post $oPost): void {
+		$sSql = "INSERT INTO 
+		posts (
+			titulo, 
+			conteudo, 
+			card_id
+		) 
+		VALUES (?, ?, ?)";
+
+		$aParam = [
+			$oPost->getTitulo(), 
+			$oPost->getConteudo(), 
+			$oPost->getCard()->getId()
+		];
 		
+		try{
+			DataBase::getInstance()->execute($sSql,$aParam);
+		}catch(PDOException $oExcecao){
+			throw new PDOException("Ocorreu um erro ao cadastrar o post: {$oExcecao->getMessage()}");
+		}
 	}
 
 	/**
@@ -56,7 +115,24 @@ class PostDAO implements PostDAOInterface {
 	 * @throws Exception
 	 */
 	public function atualizar(Post $oPost): void {
-		
+		$sSql = "UPDATE posts pts
+				SET pts.titulo = ?,
+					pts.conteudo = ?,
+					pts.card_id = ?
+				WHERE pts.id = ?";
+
+		$aParam = [
+			$oPost->getTitulo(),
+			$oPost->getConteudo(),
+			$oPost->getCard()->getId(),
+			$oPost->getId()
+		];
+
+		try{
+			DataBase::getInstance()->execute($sSql,$aParam);
+		}catch(PDOException $oExcecao){
+			throw new PDOException("Ocorreu um erro ao atualizar o post: {$oExcecao->getMessage()}");
+		}
 	}
 
 	/**
@@ -66,7 +142,20 @@ class PostDAO implements PostDAOInterface {
 	 * @throws Exception
 	 */
 	public function deletar(Post $oPost): void {
+		$sSql = "UPDATE posts pts
+					SET pts.deletado = ?
+				WHERE pts.id = ?";
+
+		$aParam = [
+			$oPost->getDeletado(), 
+			$oPost->getId()
+		];
 		
+		try{
+			DataBase::getInstance()->execute($sSql,$aParam);
+		}catch(PDOException $oExcecao){
+			throw new PDOException("Ocorreu um erro ao deletar o post: {$oExcecao->getMessage()}");
+		}
 	}
 
 }

@@ -8,7 +8,13 @@
 ?>
 
 <div class="mt-24">
-	<header class="bg-gray-800 shadow">
+
+<?php
+	$oViewMensagem = new View("src/public/view/layouts/flash.php");
+	$oViewMensagem->render();
+?>
+
+	<header class="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-gray-800 via-gray-800 to-indigo-950 shadow-xl">
 		<div class=" mx-auto max-w-7xl py-6 px-4 ml-7">
 			<legend class="text-white text-2xl font-bold tracking-tight">Dashboard</legend>
 			<hr class="w-60">
@@ -16,7 +22,10 @@
 	</header>
 </div>
 
+<!-- Modal cadastrar card -->
 <div id="modal_cadastrar_card"></div>
+
+<!-- Modal editar card -->
 <div id="modal_editar_card"></div>
 
 <div id="modal_confirmar_exclusao_card" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4">
@@ -58,12 +67,14 @@
 	</button>
 </div>
 
+
 <!-- Dashboard do TaskFlow, é aqui que vai ter os cards e posts -->
 <main id="lista_cards" class="mt-8 min-h-[26rem] overflow-x-auto px-7 pb-8">
 	<div class="flex min-h-[24rem] items-center justify-center text-gray-300">
 		<span>Carregando cards...</span>
 	</div>
 </main>
+
 
 <?php 
 	$oViewFooter = new View("src/public/view/layouts/footer.php");

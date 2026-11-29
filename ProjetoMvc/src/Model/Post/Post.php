@@ -1,6 +1,7 @@
 <?php
 namespace Model\Post;
 
+use DAO\DAOFactory;
 use Model\Card\Card;
 use Model\Usuario\Usuario;
 use BooleanEnum;
@@ -18,10 +19,6 @@ class Post {
 
     /** @var string $sConteudo */
     private $sConteudo;
-
-    /** @var Usuario $oUsuario */
-    private $oUsuario;
-
 
     /** @var Card $oCard */
     private $oCard;
@@ -42,8 +39,7 @@ class Post {
     * 
     * @since 1.0.0 - Definição do versionamento da função
     */
-    public function __construct(Usuario $oUsuario,string $sTitulo,Card $oCard) {
-        $this->oUsuario = $oUsuario;
+    public function __construct(string $sTitulo,Card $oCard) {
         $this->sTitulo = $sTitulo;
 		$this->oCard = $oCard;
         $this->iDeletado = BooleanEnum::NAO;
@@ -97,20 +93,18 @@ class Post {
     }
 
 
-    /*
-    * Retorna o objeto Usuario autor do post
-    *
-    * @author Wallisson
-    * 
-    * @return Usuario
-    *
-    * @throws Exception
-    * 
-    * @since 1.0.0 - Definição do versionamento da função
-    */
-    public function getUsuario(): Usuario {
-        return $this->oUsuario;
-    }
+    /**
+	 * Retorna o objeto Card associado ao post
+	 *
+	 * @author Wallisson
+	 *
+	 * @since 1.0.0 - Definição do versionamento da função
+	 *
+	 * @return Card
+	 */
+	public function getCard(): Card {
+		return $this->oCard;
+	}
 
     /*
     * Retorna se o post está marcado como deletado
@@ -175,35 +169,6 @@ class Post {
         $this->sConteudo = $sConteudo;
     }
 
-    /*
-    * Define o objeto Usuario do post
-    *
-    * @author Wallisson
-    * 
-    * @param Usuario $oUsuario
-    * @return void
-    *
-    * @throws Exception
-    * 
-    * @since 1.0.0 - Definição do versionamento da função
-    */
-    public function setUsuario(Usuario $oUsuario) : void {
-        $this->oUsuario = $oUsuario;
-    }
-
-	/**
-	 * Retorna o objeto Card associado ao post
-	 *
-	 * @author Wallisson
-	 *
-	 * @since 1.0.0 - Definição do versionamento da função
-	 *
-	 * @return Card
-	 */
-	public function getCard(): Card {
-		return $this->oCard;
-	}
-
 	/**
 	 * Define o objeto Card associado ao post
 	 *
@@ -218,16 +183,33 @@ class Post {
 		$this->oCard = $oCard;
 	}
 
-	public function cadastrar(): void{
 
+    /**
+     * Cadastra o post
+     * 
+     * @return void
+     */
+	public function cadastrar(): void {
+        DaoFactory::getDAOFactory()->getPostDAO()->cadastrar($this);
 	}
 
-	public function atualizar(): void{
-
+    /**
+     * Atualiza o post
+     * 
+     * @return void
+     */
+	public function atualizar(): void {
+        DaoFactory::getDAOFactory()->getPostDAO()->atualizar($this);
 	}
 
-	public function deletar(): void{
-
+    /**
+     * Deleta o post
+     * 
+     * @return void
+     */
+	public function deletar(): void {
+        $this->iDeletado = BooleanEnum::SIM;
+        DAOFactory::getDAOFactory()->getPostDAO()->deletar($this);
 	}
 
 }

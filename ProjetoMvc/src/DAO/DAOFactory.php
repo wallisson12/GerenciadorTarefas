@@ -4,8 +4,10 @@ namespace DAO;
 use Model\Card\CardDAO;
 use Model\Usuario\UsuarioDAO;
 use Model\Post\PostDAO;
+use Model\Usuario\UsuarioEstatisticaDAO;
 
 require_once 'src/DAO/DAOFactoryInterface.php';
+require_once 'src/Model/Usuario/UsuarioEstatisticaDAO.php';
 
 /**
  * Classe responsavel por instanciar os objetos
@@ -23,6 +25,9 @@ class DAOFactory implements DAOFactoryInterface{
 
 	/** @var PostDAO $oPostDAO */
     private $oPostDAO;
+
+    /** @var UsuarioEstatisticaDAO $oUsuarioEstatisticaDAO */
+    private $oUsuarioEstatisticaDAO;
 
 
     /**
@@ -91,5 +96,22 @@ class DAOFactory implements DAOFactoryInterface{
 		}
 		return $this->oCardDAO;
 	}
+
+    /**
+     * Retorna a instancia de usuario estatistica DAO
+     *
+     * @author Wallisson
+     *
+     * @since 1.0.0 - Definição do versionamento da função
+     *
+     * @return UsuarioEstatisticaDAO
+     */
+    public function getUsuarioEstatisticaDAO(): UsuarioEstatisticaDAO
+    {
+        if(empty($this->oUsuarioEstatisticaDAO)){
+            $this->oUsuarioEstatisticaDAO = new UsuarioEstatisticaDAO();
+        }
+        return $this->oUsuarioEstatisticaDAO;
+    }
 
 }

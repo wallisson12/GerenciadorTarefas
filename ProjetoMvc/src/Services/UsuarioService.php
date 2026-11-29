@@ -5,6 +5,7 @@ use Model\Usuario\Usuario;
 use Model\Usuario\UsuarioDAO;
 use Model\Usuario\UsuarioFilters;
 use Model\Usuario\UsuarioFactory;
+use Model\Usuario\UsuarioEstatisticaDAO;
 
 require_once 'src/DAO/DAOFactory.php';
 
@@ -184,6 +185,19 @@ class UsuarioService{
         if(empty($aDados['id'])){
             throw new InvalidArgumentException("O identificador do usuario não foi encontrado");
         }
+    }
+
+    /**
+     * Responsavel por obter as estatisticas do perfil do usuario
+     * 
+     * @param array $aDados
+     * @return array
+     */
+    public function obterEstatisticasPerfil($aDados = []) : array {
+        $this->validarUsuario($aDados);
+        $oUsuarioEstatisticaDAO = DAOFactory::getDAOFactory()->getUsuarioEstatisticaDAO();
+        $aEstatisticas = $oUsuarioEstatisticaDAO->getByUsuarioId($aDados['id']);
+        return $aEstatisticas;
     }
 
 }

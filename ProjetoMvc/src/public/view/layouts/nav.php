@@ -29,7 +29,7 @@
             <a href="/usuario/indexCadastrar" class="<?php echo routeNavegation('/usuario/indexCadastrar') ? $sClassCurrentPage : '' ?> hover:bg-gray-900 block py-2 px-3 text-white text-heading rounded transition-colors duration-200 md:border-0 md:hover:text-fg-brand">Cadastrar Usuário</a>
           </li>
           <li>
-            <a href="#" class="hover:bg-gray-900 block py-2 px-3 text-white text-heading rounded transition-colors duration-200 md:border-0 md:hover:text-fg-brand">Meu Perfil</a>
+            <a href="/usuario/indexMeuPerfil" class="<?php echo routeNavegation('/usuario/indexMeuPerfil') ? $sClassCurrentPage : '' ?> hover:bg-gray-900 block py-2 px-3 text-white text-heading rounded transition-colors duration-200 md:border-0 md:hover:text-fg-brand">Meu Perfil</a>
           </li>
         </ul>
       </div>

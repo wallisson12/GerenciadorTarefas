@@ -21,7 +21,7 @@ require_once "src/Model/Usuario/TipoUsuarioEnum.php"
         $oViewMensagem->render();
     ?>
 
-    <header class="bg-gray-800 shadow">
+    <header class="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-gray-800 via-gray-800 to-indigo-950 shadow-xl">
         <div class=" mx-auto max-w-7xl py-6 px-4 ml-7">
             <legend class="text-white text-2xl font-bold tracking-tight">Editar</legend>
             <hr class="w-60">
