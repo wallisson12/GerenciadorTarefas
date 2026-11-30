@@ -115,6 +115,27 @@ class UsuarioDAO implements UsuarioInterfaceDAO{
         return $aUsuariosObj;
     }
 
+
+    /**
+     * Incrementa a quantidade de acessos de um usuario
+     * 
+     * @param int $iIdUsuario
+     * @return void
+     */
+    public function incrementaQuantidadeAcessos(int $iIdUsuario) : void {
+        $sSql = "UPDATE users usr 
+                 SET usr.quantidade_acessos = usr.quantidade_acessos + 1
+                 WHERE usr.id = ?";
+
+        $aParam = [$iIdUsuario];
+
+        try{
+            DataBase::getInstance()->execute($sSql,$aParam);
+        }catch(PDOException $oException){
+            throw new PDOException("Erro ao incrementar a quantidade de acessos do usuario: {$oException->getMessage()}");
+        }
+    }
+
     /*
     * Responsavel por realizr o cadastro de um usuario no banco
     *

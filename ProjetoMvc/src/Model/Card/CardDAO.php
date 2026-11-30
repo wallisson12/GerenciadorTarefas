@@ -53,7 +53,7 @@ class CardDAO implements CardDAOInterface {
 	 * @return array
 	 */
 	public function findByFilters(CardFilters $oCardFilters): array {
-		$sSql = "SELECT * FROM cards c WHERE deletado = ?";
+		$sSql = "SELECT * FROM cards c WHERE c.deletado = ?";
 		$aParam = [BooleanEnum::NAO];
 
 		if(!empty($oCardFilters->getTitulo())){

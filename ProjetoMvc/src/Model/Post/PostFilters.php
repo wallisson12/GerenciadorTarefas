@@ -6,17 +6,15 @@ namespace Model\Post;
  */
 class PostFilters{
 
-	/* @var int $iIdPost */
-	private $iIdPost;
-
-	/* @var int $iIdUsuario */
-	private $iIdUsuario;
-
-	/* @var int $iIdCard */
+	/** @var int $iIdCard */
 	private $iIdCard;
 
-	/* @var string $sTitulo */
+	/** @var string $sTitulo */
 	private $sTitulo;
+
+	/** @var string $sConteudo */
+	private $sConteudo;
+
 
 
 	/*
@@ -31,42 +29,17 @@ class PostFilters{
 	public static function createFromArray(array $aDados) : PostFilters {
 		$oPostFilters = new PostFilters();
 
-		if(!empty($aDados['id'])){
-			$oPostFilters->iIdPost = intval($aDados['id']);
-		}
-		if(!empty($aDados['id_usuario'])){
-			$oPostFilters->iIdUsuario = intval($aDados['id_usuario']);
-		}
 		if(!empty($aDados['titulo'])){
 			$oPostFilters->sTitulo = $aDados['titulo'];
 		}
 		if(!empty($aDados['id_card'])){
 			$oPostFilters->iIdCard = intval($aDados['id_card']);
 		}
+		if(!empty($aDados['conteudo'])){
+			$oPostFilters->sConteudo = $aDados['conteudo'];
+		}
 
 		return $oPostFilters;
-	}
-
-	/**
-	 * Retorna o Id do post
-	 *
-	 * @author Wallisson
-	 *
-	 * @return int|null
-	 */
-	public function getIIdPost(): ?int {
-		return $this->iIdPost;
-	}
-
-	/**
-	 * Retorna o Id do usuário
-	 *
-	 * @author Wallisson
-	 *
-	 * @return int|null
-	 */
-	public function getIIdUsuario(): ?int {
-		return $this->iIdUsuario;
 	}
 
 	/**
@@ -76,8 +49,8 @@ class PostFilters{
 	 *
 	 * @return int|null
 	 */
-	public function getIIdCard(): ?int {
-		return $this->iIdCard;
+	public function getIdCard(): ?int {
+		return $this->iIdCard ?? null;
 	}
 
 	/**
@@ -87,8 +60,20 @@ class PostFilters{
 	 *
 	 * @return string
 	 */
-	public function getSTitulo(): string {
+	public function getTitulo(): string {
 		return $this->sTitulo ?? '';
 	}
+
+	/**
+	 * Retorna o conteúdo do post
+	 *
+	 * @author Wallisson
+	 *
+	 * @return string
+	 */
+	public function getConteudo(): string {
+		return $this->sConteudo ?? '';
+	}
+
 
 }

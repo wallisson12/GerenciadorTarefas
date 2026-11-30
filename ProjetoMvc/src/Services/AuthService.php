@@ -35,6 +35,8 @@ class AuthService{
             throw new InvalidArgumentException("Usuario ou Senha Inválidos!");
         }
 
+        $this->oUsuarioService->registrarAcessoUsuario($oUsuario->getId());
+
         SessionManager::iniciarSessao();
         session_regenerate_id(true);
         SessionManager::definir("usuario",$oUsuario);

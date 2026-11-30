@@ -7,6 +7,7 @@ use Mensagens;
 use Model\Usuario\UsuarioFilters;
 use UsuarioService;
 use View;
+use SessionManager;
 
 require_once 'src/config/DataBase.php';
 require_once 'src/Model/Usuario/Usuario.php';
@@ -48,6 +49,30 @@ class UsuarioController {
     public function indexListar(array $aDados = []) : void {
         $oView = new View(__DIR__ .'/../public/view/usuario/ListaUsuarios.php');
         $oView->render();
+    }
+
+    /**
+     * Carrega a view de meu perfil do usuario
+     * 
+     * @param array $aDados
+     */
+    public function indexMeuPerfil(array $aDados = []) : void {
+        try{
+            $oUsuario = SessionManager::obter("usuario");
+            if(!$oUsuario instanceof \Model\Usuario\Usuario){
+                throw new Exception("Usuário autenticado não encontrado na sessão");
+            }
+
+            $aEstatisticasUsuario = $this->oUsuarioService->obterEstatisticasPerfil(['id' => $oUsuario->getId()]);
+            $oView = new View(__DIR__ . "/../public/view/usuario/MeuPerfilUsuario.php");
+            $oView->adicionarDado("oUsuario", $oUsuario);
+            $oView->adicionarDado("aEstatisticasUsuario", $aEstatisticasUsuario);
+            $oView->render();
+        }catch(Exception $oException){
+            Mensagens::error($oException->getMessage());
+            header('Location: /home/indexListar');
+            exit();
+        }
     }
 
     /**

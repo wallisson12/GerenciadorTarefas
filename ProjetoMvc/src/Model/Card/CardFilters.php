@@ -34,10 +34,10 @@ class CardFilters {
 
     /**
      * Retorna o título do card
-     * @return string|null
+     * @return string
      */
-    public function getTitulo(): ?string {
-        return $this->sTitulo;
+    public function getTitulo(): string {
+        return $this->sTitulo ?? "";
     }
 
 
@@ -47,16 +47,6 @@ class CardFilters {
      */
     public function getUsuarioId(): ?int {
         return $this->iUsuarioId;
-    }
-
-    /**
-     * Define o ID do usuário proprietário dos cards.
-     *
-     * @param int $iUsuarioId
-     * @return void
-     */
-    public function setUsuarioId(int $iUsuarioId): void {
-        $this->iUsuarioId = $iUsuarioId;
     }
 
 }

@@ -61,7 +61,7 @@
                 <footer class="border-t border-white/10 px-4 py-3">
                     <button type="button" class="flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white">
                         <span class="text-xl leading-none">+</span>
-                        <span>Adicionar um cartão</span>
+                        <span>Adicionar um post</span>
                     </button>
                 </footer>
             </section>

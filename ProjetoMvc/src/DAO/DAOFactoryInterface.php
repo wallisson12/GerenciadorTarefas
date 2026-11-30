@@ -4,6 +4,7 @@ namespace DAO;
 use Model\Usuario\UsuarioDAO;
 use Model\Post\PostDAO;
 use Model\Card\CardDAO;
+use Model\Usuario\UsuarioEstatisticaDAO;
 
 interface DAOFactoryInterface{
 
@@ -21,4 +22,9 @@ interface DAOFactoryInterface{
      * Retorna a instancia de CardDAO
      */
     public function getCardDAO() : CardDAO;
+
+    /**
+     * Retorna a instancia de UsuarioEstatisticaDAO
+     */
+    public function getUsuarioEstatisticaDAO() : UsuarioEstatisticaDAO;
 }

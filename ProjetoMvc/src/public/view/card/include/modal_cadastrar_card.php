@@ -10,6 +10,7 @@
       </button>
     </div>
 
+    <!-- Formulário de cadastro do card -->
     <form id="form_cadastrar_card" action="/card/cadastrar" method="post">
       <input type="hidden" name="cadastrarCard" value="1">
       <input type="hidden" name="usuario_id" value="<?php echo $oUsuario->getId(); ?>">

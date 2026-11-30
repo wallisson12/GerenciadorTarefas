@@ -17,7 +17,6 @@ class PostFactory {
     *
     * @author Wallisson
     * 
-    * @param Usuario $oUsuario
     * @param string $sTitulo
     * @return Post
     *
@@ -26,14 +25,16 @@ class PostFactory {
     * @since 1.0.0 - Definição do versionamento da função
     */
     public static function create(array $aDados): Post {
-        $oUsuario = DAOFactory::getDAOFactory()->getUsuarioDAO()->findById($aDados['usuario_id']);
 		$oCard = DAOFactory::getDAOFactory()->getCardDAO()->findById($aDados['card_id']);
 
         $oPost = new Post(
-            $oUsuario, 
             $aDados['titulo'],
 	        $oCard
         );
+
+        if(!empty($aDados['id'])){
+            $oPost->setId($aDados['id']);
+        }
 
         if(!empty($aDados['conteudo'])){
             $oPost->setConteudo($aDados['conteudo']);
