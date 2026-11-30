@@ -200,4 +200,18 @@ class UsuarioService{
         return $aEstatisticas;
     }
 
+    /**
+     * Responsavel por registrar o acesso do usuario
+     * 
+     * @param int $iIdUsuario
+     * @return void
+     */
+    public static function registrarAcessoUsuario(int $iIdUsuario) : void {
+       if(empty($iIdUsuario)){
+            throw new InvalidArgumentException("O identificador do usuario não foi encontrado");
+        }
+        $oUsuarioDAO = DAOFactory::getDAOFactory()->getUsuarioDAO();
+        $oUsuarioDAO->incrementaQuantidadeAcessos($iIdUsuario);
+    }
+
 }

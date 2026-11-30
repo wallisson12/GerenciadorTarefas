@@ -23,10 +23,12 @@ class UsuarioEstatisticaDAO {
     public function getByUsuarioId(int $iUsuarioId): array {
         $iQuantidadeCards = $this->getQuantidadeCards($iUsuarioId);
         $iQuantidadePosts = $this->getQuantidadePosts($iUsuarioId);
+        $iQuantidadeAcessos = $this->getQuantidadeAcessos($iUsuarioId);
 
         return [
             'quantidade_cards' => $iQuantidadeCards,
-            'quantidade_posts' => $iQuantidadePosts
+            'quantidade_posts' => $iQuantidadePosts,
+            'quantidade_acessos' => $iQuantidadeAcessos
         ];
     }
 
@@ -70,5 +72,24 @@ class UsuarioEstatisticaDAO {
         }
 
         return intval($aaPosts[0]['quantidade_posts']) ?? 0;
+    }
+
+    /**
+     * Retorna a quantidade de acessos do usuário
+     *
+     * @param int $iUsuarioId
+     * @return int
+     */
+    private function getQuantidadeAcessos(int $iUsuarioId): int {
+        $sSql = "SELECT quantidade_acessos FROM users WHERE id = ?";
+        $aParam = [$iUsuarioId];
+
+        try{
+            $aaAcessos = DataBase::getInstance()->query($sSql, $aParam);
+        }catch(PDOException $oException){
+            throw new PDOException("Erro ao buscar a quantidade de acessos do usuário");
+        }
+
+        return intval($aaAcessos[0]['quantidade_acessos']) ?? 0;
     }
 }

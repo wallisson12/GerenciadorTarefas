@@ -80,7 +80,7 @@
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-sm font-medium text-gray-300">Acessos ao sistema</p>
-                        <p class="mt-4 text-4xl font-bold text-white" aria-label="Quantidade ainda não disponível">—</p>
+                        <p class="mt-4 text-4xl font-bold text-white"><?php echo $aEstatisticasUsuario['quantidade_acessos']; ?></p>
                     </div>
                     <div class="rounded-lg bg-amber-500/15 p-3 text-amber-300" aria-hidden="true">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
