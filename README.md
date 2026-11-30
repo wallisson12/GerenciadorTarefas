@@ -50,8 +50,9 @@
 
 <h2>Telas</h2>
 <img width="1297" height="633" alt="Captura de tela de 2026-04-30 23-50-38" src="https://github.com/user-attachments/assets/f6acff1b-4e0a-4ff0-ac77-3e69ff0946ba" />
-<img width="1293" height="633" alt="Captura de tela de 2026-04-30 23-52-20" src="https://github.com/user-attachments/assets/d6acbb2b-fd1e-4b36-8b2f-8fd65affc186" />
-<img width="1293" height="633" alt="Captura de tela de 2026-04-30 23-51-55" src="https://github.com/user-attachments/assets/7157a5a1-d0a5-4b69-8a84-24456b635d3b" />
+<img width="1853" height="935" alt="image" src="https://github.com/user-attachments/assets/253095f1-7137-4cdd-9c81-3634c7be8008" />
+<img width="1855" height="941" alt="image" src="https://github.com/user-attachments/assets/179c0afa-f77c-4e24-b684-b41c60becadd" />
+<img width="1854" height="936" alt="image" src="https://github.com/user-attachments/assets/72c3b061-a225-40d4-9c29-fb813eb567e4" />
 <img width="1850" height="937" alt="image" src="https://github.com/user-attachments/assets/e7c07b4c-dd97-43a5-bd33-c1915606852d" />
 
 
