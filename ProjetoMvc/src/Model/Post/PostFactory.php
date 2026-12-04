@@ -1,10 +1,7 @@
 <?php
 namespace Model\Post;
 
-use DAO\DAOFactory;
-use Model\Post\Post;
-use Model\Usuario\Usuario;
-use src\config\DataBase;
+require_once 'src/Model/Post/Post.php';
 
 /**
  * Classe PostFactory
@@ -17,7 +14,7 @@ class PostFactory {
     *
     * @author Wallisson
     * 
-    * @param string $sTitulo
+    * @param array $aDados
     * @return Post
     *
     * @throws Exception
@@ -25,18 +22,16 @@ class PostFactory {
     * @since 1.0.0 - Definição do versionamento da função
     */
     public static function create(array $aDados): Post {
-		$oCard = DAOFactory::getDAOFactory()->getCardDAO()->findById($aDados['card_id']);
-
         $oPost = new Post(
             $aDados['titulo'],
-	        $oCard
+            (int) $aDados['card_id']
         );
 
-        if(!empty($aDados['id'])){
-            $oPost->setId($aDados['id']);
+        if(isset($aDados['id'])){
+            $oPost->setId((int) $aDados['id']);
         }
 
-        if(!empty($aDados['conteudo'])){
+        if(array_key_exists('conteudo', $aDados)){
             $oPost->setConteudo($aDados['conteudo']);
         }
 

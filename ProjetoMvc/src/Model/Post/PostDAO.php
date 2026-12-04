@@ -5,6 +5,10 @@ use PDOException;
 use src\config\DataBase;
 use Exception;
 use BooleanEnum;
+use Model\Post\PostDAOInterface;
+
+require_once 'src/Model/Post/PostFactory.php';
+require_once 'src/Model/Post/PostDAOInterface.php';
 
 /**
  * Classe PostDAO
@@ -98,7 +102,7 @@ class PostDAO implements PostDAOInterface {
 		$aParam = [
 			$oPost->getTitulo(), 
 			$oPost->getConteudo(), 
-			$oPost->getCard()->getId()
+			$oPost->getCardId()
 		];
 		
 		try{
@@ -124,7 +128,7 @@ class PostDAO implements PostDAOInterface {
 		$aParam = [
 			$oPost->getTitulo(),
 			$oPost->getConteudo(),
-			$oPost->getCard()->getId(),
+			$oPost->getCardId(),
 			$oPost->getId()
 		];
 

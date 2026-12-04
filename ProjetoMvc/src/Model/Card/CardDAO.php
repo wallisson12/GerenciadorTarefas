@@ -8,11 +8,13 @@ use PDOException;
 use src\config\DataBase;
 use Model\Card\CardDAOInterface;
 use BooleanEnum;
+use Model\Post\PostFactory;
 
 require_once 'src/Model/Card/Card.php';
 require_once 'src/Model/Card/CardFilters.php';
 require_once 'src/Model/Card/CardDAOInterface.php';
 require_once 'src/Model/Card/CardFactory.php';
+require_once 'src/Model/Post/PostFactory.php';
 require_once 'src/Utils/Enums/BooleanEnum.php';
 
 class CardDAO implements CardDAOInterface {
@@ -20,7 +22,7 @@ class CardDAO implements CardDAOInterface {
 
 	/**
 	 * Responsavel por buscar um card pelo seu ID
-	 * 
+	 *
 	 * @param int $iId
 	 * @return Card
 	 */
@@ -83,10 +85,67 @@ class CardDAO implements CardDAOInterface {
 
 	}
 
-	public function finAllPostsByCardId(int $id): array {
-		// TODO: Implement finAllPostsByCardId() method.
-		return [];
+	/**
+	 * Responsavel por buscar todos os cards de um usuário pelo seu ID
+	 *
+	 * @param int $iIdUsuario
+	 * @return array
+	 */
+	public function listarCardsPorUsuario(int $iIdUsuario) : array{
+		$sSql = "SELECT
+					c.id,
+					c.titulo,
+					c.usuario_id,
+					p.id AS post_id,
+					p.titulo AS post_titulo,
+					p.conteudo AS post_conteudo
+				 FROM cards c
+				 LEFT JOIN posts p ON c.id = p.card_id
+					AND p.deletado = ?
+				 WHERE c.usuario_id = ? AND c.deletado = ?
+				 ORDER BY c.id DESC, p.id DESC";
+
+		$aParam = [BooleanEnum::NAO, $iIdUsuario, BooleanEnum::NAO];
+
+		try{
+			$aaLinhas = DataBase::getInstance()->query($sSql, $aParam);
+		}catch(PDOException $oException){
+			throw new PDOException("Ocorreu um erro ao buscar os cards do usuário: {$oException->getMessage()}");
+		}
+
+		$aoCards = [];
+
+		foreach($aaLinhas as $aLinha){
+			$iCardId = (int) $aLinha['id'];
+
+			//Card
+			if(!isset($aoCards[$iCardId])){
+				$aoCards[$iCardId] = CardFactory::create([
+					'id' => $aLinha['id'],
+					'titulo' => $aLinha['titulo'],
+					'usuario_id' => $aLinha['usuario_id']
+				]);
+			}
+
+			//Post
+			if(!is_null($aLinha['post_id'])){
+				$oPost = PostFactory::create([
+					'id' => $aLinha['post_id'],
+					'titulo' => $aLinha['post_titulo'],
+					'conteudo' => $aLinha['post_conteudo'],
+					'card_id' => $iCardId
+				]);
+
+				$aPosts = $aoCards[$iCardId]->getPosts();
+				$aPosts[] = $oPost;
+				$aoCards[$iCardId]->setListaPosts($aPosts);
+			}
+		}
+
+		return array_values($aoCards);
+
 	}
+
 
 	/**
 	 * Responsavel por cadastrar um card no banco de dados
@@ -153,4 +212,5 @@ class CardDAO implements CardDAOInterface {
 			throw new PDOException("Ocorreu um erro ao deletar o card: {$oExcecao->getMessage()}");
 		}
 	}
+
 }

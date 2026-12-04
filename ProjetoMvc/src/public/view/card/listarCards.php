@@ -12,8 +12,9 @@
             <?php
                 $sTituloCard = htmlspecialchars($oCard->getTitulo(), ENT_QUOTES, 'UTF-8');
                 $iIdCard = (int)$oCard->getId();
+                $aoPosts = $oCard->getPosts();
             ?>
-            <section class="flex h-[28rem] w-[19rem] shrink-0 flex-col overflow-hidden rounded-xl bg-gray-950/90 shadow-xl ring-1 ring-white/10">
+            <section class="card-coluna flex h-[28rem] w-[19rem] shrink-0 flex-col overflow-hidden rounded-xl bg-gray-950/90 shadow-xl ring-1 ring-white/10" data-card-id="<?php echo $iIdCard; ?>">
                 <header class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-4">
                     <h2 class="truncate text-base font-bold text-white" title="<?php echo $sTituloCard; ?>">
                         <?php echo $sTituloCard; ?>
@@ -40,26 +41,61 @@
                 </header>
 
                 <!-- Corpo do card, onde serão exibidos os itens do card (posts) -->
-                <div class="flex-1 overflow-y-auto p-3">
-                    <div class="mb-3 rounded-lg bg-gray-800 px-3 py-4 text-sm text-gray-300">
-                        <p>Post 1</p>
-                        <p class="mt-2 text-xs text-gray-500">Nenhuma tarefa cadastrada.</p>
-                    </div>
-
-                    <div class="mb-3 rounded-lg bg-gray-800 px-3 py-4 text-sm text-gray-300">
-                        <p>Post 2</p>
-                        <p class="mt-2 text-xs text-gray-500">Nenhuma tarefa cadastrada.</p>
-                    </div>
-
-                    <div class="rounded-lg bg-gray-800 px-3 py-4 text-sm text-gray-300">
-                        <p>Post 3</p>
-                        <p class="mt-2 text-xs text-gray-500">Nenhuma tarefa cadastrada.</p>
-                    </div>
-
+                <div class="lista-posts flex-1 overflow-y-auto p-3 transition-colors">
+                    <?php if(empty($aoPosts)) { ?>
+                        <div class="estado-lista-vazia rounded-lg border border-dashed border-white/10 px-3 py-8 text-center">
+                            <p class="text-sm text-gray-400">Nenhum post neste card.</p>
+                        </div>
+                    <?php } else { ?>
+                        <?php foreach($aoPosts as $oPost) { ?>
+                            <?php
+                                $sTituloPost = htmlspecialchars($oPost->getTitulo(), ENT_QUOTES, 'UTF-8');
+                                $aPalavrasConteudo = preg_split('/\s+/', trim($oPost->getConteudo()), -1, PREG_SPLIT_NO_EMPTY);
+                                $bConteudoTruncado = count($aPalavrasConteudo) > 20;
+                                $sResumoConteudo = implode(' ', array_slice($aPalavrasConteudo, 0, 20));
+                                if(mb_strlen($sResumoConteudo, 'UTF-8') > 120) {
+                                    $sResumoConteudo = mb_substr($sResumoConteudo, 0, 119, 'UTF-8');
+                                    $bConteudoTruncado = true;
+                                }
+                                if($bConteudoTruncado) {
+                                    $sResumoConteudo .= '…';
+                                }
+                                $sResumoConteudo = htmlspecialchars($sResumoConteudo, ENT_QUOTES, 'UTF-8');
+                                $iPostId = (int) $oPost->getId();
+                            ?>
+                            <article
+                                class="post-item mb-3 cursor-grab rounded-lg border border-white/5 bg-gray-800 px-3 py-4 text-sm text-gray-300 transition hover:border-indigo-400/30 hover:bg-gray-800/90 active:cursor-grabbing"
+                                draggable="true"
+                                data-post-id="<?php echo $iPostId; ?>"
+                                data-card-id="<?php echo $iIdCard; ?>">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <h3 class="break-words font-semibold text-white">
+                                            <?php echo $sTituloPost; ?>
+                                        </h3>
+                                        <?php if($sResumoConteudo !== '') { ?>
+                                            <p class="mt-2 whitespace-pre-wrap break-words text-xs leading-5 text-gray-400">
+                                                <?php echo $sResumoConteudo; ?>
+                                            </p>
+                                        <?php } ?>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        class="btn-editar-post shrink-0 rounded-md p-1.5 text-gray-400 transition hover:bg-gray-700 hover:text-white"
+                                        data-post-id="<?php echo $iPostId; ?>"
+                                        aria-label="Editar post <?php echo $sTituloPost; ?>"
+                                        title="Editar post">
+                                        &#9998;
+                                    </button>
+                                </div>
+                                <p class="mt-3 text-[11px] text-gray-500">Arraste para mover para outro card</p>
+                            </article>
+                        <?php } ?>
+                    <?php } ?>
                 </div>
 
                 <footer class="border-t border-white/10 px-4 py-3">
-                    <button type="button" class="flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white">
+                    <button type="button" class="btn-adicionar-post flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white" data-card-id="<?php echo $iIdCard; ?>">
                         <span class="text-xl leading-none">+</span>
                         <span>Adicionar um post</span>
                     </button>

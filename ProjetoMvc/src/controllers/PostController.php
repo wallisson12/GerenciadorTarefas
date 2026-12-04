@@ -3,6 +3,14 @@
 namespace src\controllers;
 
 use PostService;
+use Exception;
+use Mensagens;
+use View;
+use CardService;
+
+require_once 'src/Services/PostService.php';
+
+
 
 /**
  * Classe PostController
@@ -19,29 +27,107 @@ class PostController{
         $this->oPostService = new PostService();
     }
 
-	public function indexCadastrar(array $aDados = []) : void {
-		//Vai abrir a modal para cadastrar um novo post
+	/**
+	 * Responsavel por carregar a modal de cadastro de post
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
+	public function abrirModalCadastrarPost(array $aDados = []) : void {
+		try{
+			$oView = new View("src/public/view/post/include/modal_cadastrar_post.php");
+			$oView->adicionarDado("iCardId", $aDados['card_id'] ?? null);
+			$oView->render();
+		}catch(Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+		}
 	}
 
-	public function indexEditar(array $aDados = []) : void {
-		//Vai abrir a modal para editar um post existente
+
+	/**
+	 * Responsavel por carregar a modal de edicao do post
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
+	public function abrirModalEditarPost(array $aDados = []) : void {
+		try{
+			$oPost = $this->oPostService->getPost($aDados['post_id']);
+			$oView = new View("src/public/view/post/include/modal_editar_post.php");
+			$oView->adicionarDado("oPost", $oPost);
+			$oView->render();
+		}catch(Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+		}
 	}
 
-	public function listarAjax(array $aDados = []) : void {
-		//Vai listar os posts de um card específico
-	}
 
 
+	/**
+	 * Responsavel por cadastrar um novo post
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
 	public function cadastrar(array $aDados = []) : void {
-		//Cadastrar um novo post
+		try{
+			$this->oPostService->cadastrarNovoPost($aDados);
+			Mensagens::success("Post cadastrado com sucesso!");
+			header('Location: /home/index');
+		}catch(Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+			header('Location: /home/index');
+		}
 	}
 
+	/**
+	 * Responsavel por atualizar um post
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
 	public function atualizar(array $aDados = []) : void {
-		//Atualizar um post existente
+		try{
+			$this->oPostService->atualizarPost($aDados);
+			Mensagens::success("Post atualizado com sucesso!");
+			header('Location: /home/index');
+		}catch(Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+			header('Location: /home/index');
+		}
 	}
 
+	/**
+	 * Responsavel por deletar um post existente
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
 	public function deletar(array $aDados = []) : void {
-		//Deletar um post existente
+		try{
+			$this->oPostService->deletarPost($aDados);
+			Mensagens::success("Post deletado com sucesso!");
+			header('Location: /home/index');
+		}catch(Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+			header('Location: /home/index');
+		}
 	}
 
+
+	/**
+	 * Responsavel por atualizar o card de um post
+	 * 
+	 * @param array $aDados
+	 * @return void
+	 */
+	public function atualizarCardPost(array $aDados = []) : void {
+		try{
+			$this->oPostService->atualizarCardPost($aDados);
+		}catch(Exception $oExcecao){
+			Mensagens::error($oExcecao->getMessage());
+			http_response_code(500);
+			echo "Não foi possível atualizar o card do post.";
+		}
+	}
 }
