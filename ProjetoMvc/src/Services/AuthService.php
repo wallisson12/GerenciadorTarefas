@@ -1,10 +1,10 @@
 <?php
 
-use DAO\DAOFactory;
+namespace src\Services;
 
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Services/UsuarioService.php';
-require_once 'src/Utils/Managers/SessionManager.php';
+use DAO\DAOFactory;
+use src\Utils\Managers\SessionManager;
+use src\Services\UsuarioService;
 
 /**
  * Responsavel por centralizar a regra de negocio da autenticacao

@@ -6,10 +6,6 @@ use Model\Usuario\UsuarioDAO;
 use Model\Post\PostDAO;
 use Model\Usuario\UsuarioEstatisticaDAO;
 
-require_once 'src/DAO/DAOFactoryInterface.php';
-require_once 'src/Model/Usuario/UsuarioEstatisticaDAO.php';
-require_once 'src/Model/Post/PostDAO.php';
-
 /**
  * Classe responsavel por instanciar os objetos
  */

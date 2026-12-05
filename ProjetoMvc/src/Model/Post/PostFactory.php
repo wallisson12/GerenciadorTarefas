@@ -1,8 +1,6 @@
 <?php
 namespace Model\Post;
 
-require_once 'src/Model/Post/Post.php';
-
 /**
  * Classe PostFactory
  */

@@ -3,18 +3,12 @@
 namespace src\controllers;
 
 use Exception;
-use Mensagens;
 use Model\Usuario\UsuarioFilters;
-use UsuarioService;
-use View;
-use SessionManager;
-
-require_once 'src/config/DataBase.php';
-require_once 'src/Model/Usuario/Usuario.php';
-require_once 'src/Model/Usuario/UsuarioFilters.php';
-require_once 'src/Services/UsuarioService.php';
-require_once 'src/Utils/CarregarViews/View.php';
-require_once 'src/helpers/Mensagens.php';
+use Model\Usuario\TipoUsuarioEnum;
+use src\helpers\Mensagens;
+use src\Services\UsuarioService;
+use src\Utils\CarregarViews\View;
+use src\Utils\Managers\SessionManager;
 
 /**
  * Classe UsuariosController
@@ -37,7 +31,11 @@ class UsuarioController {
      * @param array $aDados
      */
     public function indexCadastrar(array $aDados = []) : void {
+        $oUsuarioAtual = SessionManager::obter("usuario");
+        $bPodeEscolherTipo = $oUsuarioAtual->getTipoUsuario() === TipoUsuarioEnum::Administrador;
+
         $oView = new View(__DIR__ .'/../public/view/usuario/CadastroUsuarios.php');
+        $oView->adicionarDado("bPodeEscolherTipo", $bPodeEscolherTipo);
         $oView->render();
     }
 

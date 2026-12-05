@@ -4,11 +4,8 @@ namespace Model\Post;
 use PDOException;
 use src\config\DataBase;
 use Exception;
-use BooleanEnum;
+use src\Utils\Enums\BooleanEnum;
 use Model\Post\PostDAOInterface;
-
-require_once 'src/Model/Post/PostFactory.php';
-require_once 'src/Model/Post/PostDAOInterface.php';
 
 /**
  * Classe PostDAO

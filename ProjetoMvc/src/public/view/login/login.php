@@ -1,4 +1,6 @@
-<?php 
+<?php
+use src\Utils\CarregarViews\View;
+
 	$oViewHead = new View("src/public/view/layouts/head.php");
     $oViewHead->adicionarDado('sTitulo','Login');
 	$oViewHead->render();

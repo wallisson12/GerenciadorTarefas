@@ -4,9 +4,7 @@ namespace src\config;
 use PDO;
 use PDOException;
 
-require_once 'src/config/BaseDataBase.php';
-
-class DataBase extends BaseDatabase
+class DataBase extends BaseDataBase
 {
 	private static ?DataBase $oInstance = null;
 	private Pdo $oPDO;

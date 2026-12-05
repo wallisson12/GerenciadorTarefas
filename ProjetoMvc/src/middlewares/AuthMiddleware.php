@@ -3,7 +3,7 @@ namespace src\middlewares;
 
 use Exception;
 use RuntimeException;
-use SessionManager;
+use src\Utils\Managers\SessionManager;
 
 /**
  * Responsavel por realizar a validacao em rotas privadas 

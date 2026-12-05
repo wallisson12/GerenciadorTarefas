@@ -1,5 +1,9 @@
 <?php
 
+namespace src\helpers;
+
+use src\Utils\Managers\SessionManager;
+
 /**
  * Responsavel por centralizar mensagens do sistema 
  */

@@ -1,6 +1,8 @@
 <?php 
     use Model\Usuario\TipoUsuarioEnum;
-    require_once "src/Model/Usuario/TipoUsuarioEnum.php";
+    use src\Utils\CarregarViews\View;
+
+    /** @var bool $bPodeEscolherTipo */
 ?>
 <?php 
     $oViewHead = new View("src/public/view/layouts/head.php");
@@ -43,15 +45,19 @@
         </div>
         
 
-        <div>
-            <label for="tipo_usuario" class="ml-7 block mb-2.5 text-sm text-white font-medium text-heading">Tipo Usuario</label>
-            <div class="w-60 mt-2 ml-7">
-                <select id="tipo_usuario" name="tipo_usuario" class="w-full block rounded-md px-3 py-2.5 bg-white/5 border-default-medium text-heading text-sm text-white focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" require>
-                    <option class="text-gray-900" value="<?php echo TipoUsuarioEnum::Comum; ?>">Comun</option>
-                    <option class="text-gray-900" value="<?php echo TipoUsuarioEnum::Administrador; ?>">Admin</option>
-                </select>
+        <?php if(!empty($bPodeEscolherTipo)) { ?>
+            <div>
+                <label for="tipo_usuario" class="ml-7 block mb-2.5 text-sm text-white font-medium text-heading">Tipo Usuario</label>
+                <div class="w-60 mt-2 ml-7">
+                    <select id="tipo_usuario" name="tipo_usuario" class="w-full block rounded-md px-3 py-2.5 bg-white/5 border-default-medium text-heading text-sm text-white focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" required>
+                        <option class="text-gray-900" value="<?php echo TipoUsuarioEnum::Comum; ?>">Comum</option>
+                        <option class="text-gray-900" value="<?php echo TipoUsuarioEnum::Administrador; ?>">Admin</option>
+                    </select>
+                </div>
             </div>
-        </div>
+        <?php } else { ?>
+            <input type="hidden" name="tipo_usuario" value="<?php echo TipoUsuarioEnum::Comum; ?>">
+        <?php } ?>
         
         <div class="flex justify-center">
             <button type="submit" name="cadastrarUsuario" class="w-60 rounded-md bg-indigo-500 py-1.5 text-sm/6 font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">Cadastrar</button>

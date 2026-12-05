@@ -28,5 +28,13 @@ services:
     volumes:
       - db_data:/var/lib/mysql
 
+  composer:
+    image: composer:2
+    profiles:
+      - tools
+    working_dir: /app
+    volumes:
+      - ./:/app
+
 volumes:
   db_data:

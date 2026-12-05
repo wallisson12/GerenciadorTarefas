@@ -1,7 +1,7 @@
 <?php
 namespace src\middlewares;
 
-use SessionManager;
+use src\Utils\Managers\SessionManager;
 /**
  * Responsavel por realizar a validacao em rotas publicas de usuarios ja logados
  */

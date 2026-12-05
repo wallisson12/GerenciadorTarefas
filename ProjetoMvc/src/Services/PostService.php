@@ -1,9 +1,13 @@
 <?php
 
+namespace src\Services;
+
 use DAO\DAOFactory;
 use Model\Post\PostDAO;
 use Model\Post\Post;
 use Model\Post\PostFactory;
+use InvalidArgumentException;
+use Exception;
 
 /**
  * Classe PostService

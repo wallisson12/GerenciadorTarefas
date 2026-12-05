@@ -1,0 +1,15 @@
+{
+    "name": "wallisson12/ambiente-mvc",
+    "description": "Aplicacao MVC em PHP",
+    "type": "project",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "src\\": "src/",
+            "Model\\": "src/Model/",
+            "DAO\\": "src/DAO/"
+        }
+    }
+}

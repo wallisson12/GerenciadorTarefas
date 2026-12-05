@@ -2,16 +2,11 @@
 
 namespace src\controllers;
 
-use AuthService;
 use Exception;
-use Mensagens;
-use SessionManager;
-use View;
-
-
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Model/Usuario/UsuarioDAO.php';
-require_once 'src/Services/AuthService.php';
+use src\helpers\Mensagens;
+use src\Services\AuthService;
+use src\Utils\CarregarViews\View;
+use src\Utils\Managers\SessionManager;
 
 /**
  * Realiza o controle do login

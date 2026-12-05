@@ -1,4 +1,6 @@
 <?php
+namespace src\Utils\Enums;
+
 /**
  * Enum booleano
  */

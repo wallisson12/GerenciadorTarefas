@@ -1,8 +1,8 @@
 <?php
 use src\config\Router;
+use src\Utils\Managers\SessionManager;
 
-require_once 'src/Utils/Managers/SessionManager.php';
-require_once 'src/config/Router.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
 SessionManager::iniciarSessao();
 $aDados = array_merge($_POST,$_GET);

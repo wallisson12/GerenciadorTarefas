@@ -1,5 +1,7 @@
 <?php 
 
+namespace src\Utils\Managers;
+
 /**
  * Gerenciador de sessao
  */
