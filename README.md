@@ -106,7 +106,14 @@ docker compose --profile tools run --rm composer install
 docker compose up -d --build
 ```
 
-A aplicação fica disponível em [http://localhost:8080](http://localhost:8080). Os scripts SQL estão em `src/DataBase/Migrations/`; aplique-os ao banco antes de usar as funcionalidades que dependem das tabelas.
+A aplicação fica disponível em [http://localhost:8080](http://localhost:8080). 
+
+Os scripts SQL estão em `src/DataBase/Migrations/`; aplique-os ao banco antes de usar as funcionalidades que dependem das tabelas.
+
+- Criar usuários
+- Criar posts
+- Criar relacionamento entre posts e cards
+- Adicionar usuário aos cards
 
 > **Nota de ambiente:** o container web usa PHP 7.4, uma versão legada. Em um build limpo, os repositórios Debian usados pelo Dockerfile podem não disponibilizar alguns pacotes antigos; nesse caso, será necessário atualizar a imagem base ou as fontes de pacotes.
 
