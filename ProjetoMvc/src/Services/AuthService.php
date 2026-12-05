@@ -5,6 +5,8 @@ namespace src\Services;
 use DAO\DAOFactory;
 use src\Utils\Managers\SessionManager;
 use src\Services\UsuarioService;
+use InvalidArgumentException;
+use Exception;
 
 /**
  * Responsavel por centralizar a regra de negocio da autenticacao
