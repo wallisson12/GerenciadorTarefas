@@ -1,9 +1,15 @@
 <?php
+    use Model\Usuario\TipoUsuarioEnum;
+    require_once "src/Model/Usuario/TipoUsuarioEnum.php";
+
   function routeNavegation(string $sValor){
 		return $_SERVER['REQUEST_URI'] == $sValor;		
 	}
   
   $sClassCurrentPage = "bg-gray-700";
+
+  $oUsuarioAtual = SessionManager::obter("usuario");
+  $bIsAdmin = $oUsuarioAtual->getTipoUsuario() === TipoUsuarioEnum::Administrador;
 ?>
 <?php if(!is_null(SessionManager::obter("usuario"))) { ?>
   <nav class="bg-gray-800 fixed w-full top-0 start-0 border-b border-default">
@@ -22,9 +28,11 @@
           <li>
             <a href="/home/index" class="<?php echo routeNavegation('/home/index') ? $sClassCurrentPage : '' ?> hover:bg-gray-900 block py-2 px-3 text-white text-heading rounded transition-colors duration-200 md:border-0 md:hover:text-fg-brand">Home</a>
           </li>
-          <li>
+          <?php if($bIsAdmin) { ?>
+            <li>
             <a href="/usuario/indexListar" class="<?php echo routeNavegation('/usuario/indexListar') ? $sClassCurrentPage : '' ?> hover:bg-gray-900 block py-2 px-3 text-white text-heading rounded transition-colors duration-200 md:border-0 md:hover:text-fg-brand">Usuários</a>
           </li>
+          <?php } ?>
           <li>
             <a href="/usuario/indexCadastrar" class="<?php echo routeNavegation('/usuario/indexCadastrar') ? $sClassCurrentPage : '' ?> hover:bg-gray-900 block py-2 px-3 text-white text-heading rounded transition-colors duration-200 md:border-0 md:hover:text-fg-brand">Cadastrar Usuário</a>
           </li>

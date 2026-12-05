@@ -9,6 +9,8 @@ use src\middlewares\AuthMiddleware;
 use src\middlewares\GuestMiddleware;
 use src\controllers\CardController;
 use src\controllers\PostController;
+use src\middlewares\RoleMiddleware;
+use Model\Usuario\TipoUsuarioEnum;
 
 require_once 'src/controllers/HomeController.php';
 require_once 'src/controllers/CardController.php';
@@ -18,11 +20,20 @@ require_once 'src/controllers/LoginController.php';
 require_once 'src/controllers/NotFoundController.php';
 require_once 'src/middlewares/AuthMiddleware.php';
 require_once 'src/middlewares/GuestMiddleware.php';
+require_once 'src/middlewares/RoleMiddleware.php';
+require_once 'src/Model/Usuario/TipoUsuarioEnum.php';
 
 class Router{
 
     private const ROTAS_PUBLICAS = ['login/index','login/logar','usuario/indexCadastrar','usuario/cadastrar'];
     private const ROTA_LOGIN = ['login/index'];
+    private const ROTA_ADMINISTRATIVAS = [
+        'usuario/indexListar',
+        'usuario/listarAjax',
+        'usuario/editar',
+        'usuario/atualizar',
+        'usuario/deletar'
+    ];
 
     /**
      * Realiza o roteamento
@@ -79,6 +90,10 @@ class Router{
 
         if(in_array($sRotaAtual,self::ROTA_LOGIN)){
             GuestMiddleware::handle();
+        }
+
+        if(in_array($sRotaAtual,self::ROTA_ADMINISTRATIVAS)){
+            RoleMiddleware::handle(TipoUsuarioEnum::Administrador);
         }
     }
 

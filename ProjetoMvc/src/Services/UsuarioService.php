@@ -6,8 +6,11 @@ use Model\Usuario\UsuarioDAO;
 use Model\Usuario\UsuarioFilters;
 use Model\Usuario\UsuarioFactory;
 use Model\Usuario\UsuarioEstatisticaDAO;
+use Model\Usuario\TipoUsuarioEnum;
 
 require_once 'src/DAO/DAOFactory.php';
+require_once 'src/Model/Usuario/TipoUsuarioEnum.php';
+require_once 'src/Utils/Managers/SessionManager.php';
 
 /**
  * Classe responsavel por centralizar as regras e 
@@ -32,7 +35,20 @@ class UsuarioService{
      * @return void
      */
     public function cadastrarNovoUsuario(array $aDados = []) : void {
+        $oUsuarioAtual = SessionManager::obter("usuario");
+        $bPodeEscolherTipo = $oUsuarioAtual->getTipoUsuario() === TipoUsuarioEnum::Administrador;
+
+        if(!$bPodeEscolherTipo){
+            $aDados['tipo_usuario'] = TipoUsuarioEnum::Comum;
+        }
+
         $this->validarDadosCadastro($aDados);
+        $iTipoUsuario = (int) $aDados['tipo_usuario'];
+        if(!in_array($iTipoUsuario, [TipoUsuarioEnum::Comum, TipoUsuarioEnum::Administrador])){
+            throw new InvalidArgumentException("Tipo de usuário inválido");
+        }
+        $aDados['tipo_usuario'] = $iTipoUsuario;
+
         $iNumeroUsuariosEncontrados = $this->verificarExistenciaUsuarioByUserName($aDados['username']);
         if($iNumeroUsuariosEncontrados > 0){
             throw new InvalidArgumentException("Já existe um usuario com esse nome!");
