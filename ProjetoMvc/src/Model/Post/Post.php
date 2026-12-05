@@ -2,7 +2,6 @@
 namespace Model\Post;
 
 use DAO\DAOFactory;
-use Model\Card\Card;
 use Model\Usuario\Usuario;
 use BooleanEnum;
 
@@ -20,8 +19,8 @@ class Post {
     /** @var string $sConteudo */
     private $sConteudo;
 
-    /** @var Card $oCard */
-    private $oCard;
+    /** @var int $iCardId */
+    private $iCardId;
 
     /** @var int $iDeletado */
     private $iDeletado;
@@ -31,17 +30,17 @@ class Post {
     *
     * @author Wallisson
     * 
-    * @param Usuario $oUsuario
     * @param string $sTitulo
+    * @param int $iCardId
     * @return void
     *
     * @throws Exception
     * 
     * @since 1.0.0 - Definição do versionamento da função
     */
-    public function __construct(string $sTitulo,Card $oCard) {
+    public function __construct(string $sTitulo, int $iCardId) {
         $this->sTitulo = $sTitulo;
-		$this->oCard = $oCard;
+        $this->iCardId = $iCardId;
         $this->iDeletado = BooleanEnum::NAO;
     }
     
@@ -94,17 +93,23 @@ class Post {
 
 
     /**
-	 * Retorna o objeto Card associado ao post
-	 *
-	 * @author Wallisson
-	 *
-	 * @since 1.0.0 - Definição do versionamento da função
-	 *
-	 * @return Card
-	 */
-	public function getCard(): Card {
-		return $this->oCard;
-	}
+     * Retorna o ID do card associado ao post
+     *
+     * @return int
+     */
+    public function getCardId(): int {
+        return $this->iCardId;
+    }
+
+    /**
+     * Define o ID do card associado ao post
+     *
+     * @param int $iCardId
+     * @return void
+     */
+    public function setCardId(int $iCardId): void {
+        $this->iCardId = $iCardId;
+    }
 
     /*
     * Retorna se o post está marcado como deletado
@@ -168,21 +173,6 @@ class Post {
     public function setConteudo(string $sConteudo) : void {
         $this->sConteudo = $sConteudo;
     }
-
-	/**
-	 * Define o objeto Card associado ao post
-	 *
-	 * @author Wallisson
-	 *
-	 * @since 1.0.0 - Definição do versionamento da função
-	 *
-	 * @param Card $oCard
-	 * @return void
-	 */
-	public function setCard(Card $oCard): void {
-		$this->oCard = $oCard;
-	}
-
 
     /**
      * Cadastra o post

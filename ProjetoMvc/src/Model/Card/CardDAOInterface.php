@@ -8,7 +8,7 @@ interface CardDAOInterface {
 
 	public function findByFilters(CardFilters $oCardFilters) : array;
 
-	public function finAllPostsByCardId(int $id) : array;
+	public function listarCardsPorUsuario(int $iIdUsuario) : array;
 
 	public function cadastrar(Card $oCard) : void;
 

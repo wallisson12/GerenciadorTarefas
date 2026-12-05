@@ -50,7 +50,7 @@ class CardService {
         ];
 
         foreach($aCamposObrigatorios as $sCampo => $sMensagem){
-            if(empty($aDados[$sCampo])){
+            if(empty($aDados[$sCampo]) || !isset($aDados[$sCampo])){
                 throw new InvalidArgumentException($sMensagem);
             }
         }
@@ -93,13 +93,13 @@ class CardService {
     }
 
     /**
-     * Responsavel por retornar a lista de cards
+     * Responsavel por retornar a lista de cards com posts
      * 
-     * @param CardFilters $oCardFilters
+     * @param int $iUsuarioId
      * @return array
      */
-    public function listarCards(CardFilters $oCardFilters) : array {
-        $aoCards =  $this->oCardDAO->findByFilters($oCardFilters);
+    public function listarCards(int $iUsuarioId) : array {
+        $aoCards =  $this->oCardDAO->listarCardsPorUsuario($iUsuarioId);
         return $aoCards;
     }
 

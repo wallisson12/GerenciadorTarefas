@@ -87,8 +87,7 @@ class CardController {
 				throw new Exception("Usuário autenticado não encontrado na sessão");
 			}
 			$aDados['usuario_id'] = $oUsuario->getId();
-			$oCardFilters = CardFilters::createFromArray($aDados);
-			$aoCards = $this->oCardService->listarCards($oCardFilters);
+			$aoCards = $this->oCardService->listarCards($oUsuario->getId());
 			$oView = new View("src/public/view/card/listarCards.php");
 			$oView->adicionarDado("aoCards", $aoCards);
 			$oView->render();
