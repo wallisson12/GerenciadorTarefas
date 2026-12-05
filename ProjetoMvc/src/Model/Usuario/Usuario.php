@@ -1,13 +1,9 @@
 <?php
 namespace Model\Usuario;
 
-use BooleanEnum;
+use src\Utils\Enums\BooleanEnum;
 use DAO\DAOFactory;
 use Model\Usuario\UsuarioDAO;
-
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Model/Usuario/UsuarioDAO.php';
-require_once 'src/Utils/Enums/BooleanEnum.php';
 
 /**
  * Classe Usuario

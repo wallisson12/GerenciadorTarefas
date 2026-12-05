@@ -1,5 +1,7 @@
 <?php
 
+namespace src\Utils\CarregarViews;
+
 /**
  * Classe responsavel por centralizar a logica de renderizacao de views
  */

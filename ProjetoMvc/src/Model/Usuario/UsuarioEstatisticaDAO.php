@@ -5,7 +5,7 @@ namespace Model\Usuario;
 use DAO\DAOFactory;
 use Model\Post\PostDAO;
 use Model\Card\CardDAO;
-use BooleanEnum;
+use src\Utils\Enums\BooleanEnum;
 use PDOException;
 use src\config\DataBase;
 

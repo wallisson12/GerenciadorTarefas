@@ -1,6 +1,6 @@
 <?php
     use Model\Usuario\TipoUsuarioEnum;
-    require_once "src/Model/Usuario/TipoUsuarioEnum.php";
+    use src\Utils\Managers\SessionManager;
 
   function routeNavegation(string $sValor){
 		return $_SERVER['REQUEST_URI'] == $sValor;		

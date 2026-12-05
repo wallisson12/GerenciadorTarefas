@@ -1,4 +1,6 @@
 <?php
+use src\helpers\Mensagens;
+
 $aFlash = Mensagens::exibirMensagem();
 if (!$aFlash) return;
 

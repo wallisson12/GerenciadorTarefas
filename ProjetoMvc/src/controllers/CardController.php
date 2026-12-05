@@ -3,22 +3,11 @@
 namespace src\controllers;
 
 use Exception;
-use Mensagens;
-use CardService;
-use SessionManager;
-use View;
 use Model\Card\CardFilters;
-
-require_once 'src/Model/Card/Card.php';
-require_once 'src/Model/Card/CardDAOInterface.php';
-require_once 'src/Model/Card/CardFilters.php';
-require_once 'src/Model/Card/CardDAO.php';
-require_once 'src/Model/Card/CardFactory.php';
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Services/CardService.php';
-require_once 'src/helpers/Mensagens.php';
-require_once 'src/Utils/CarregarViews/View.php';
-require_once 'src/Utils/Managers/SessionManager.php';
+use src\helpers\Mensagens;
+use src\Services\CardService;
+use src\Utils\CarregarViews\View;
+use src\Utils\Managers\SessionManager;
 
 /**
  * Classe CardController

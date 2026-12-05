@@ -1,7 +1,7 @@
 <?php
 namespace src\controllers;
 
-use View;
+use src\Utils\CarregarViews\View;
 
 class NotFoundController{
 

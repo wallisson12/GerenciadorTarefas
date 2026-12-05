@@ -1,6 +1,6 @@
 <?php 
     use Model\Usuario\TipoUsuarioEnum;
-    require_once "src/Model/Usuario/TipoUsuarioEnum.php";
+    use src\Utils\CarregarViews\View;
 
     /** @var bool $bPodeEscolherTipo */
 ?>

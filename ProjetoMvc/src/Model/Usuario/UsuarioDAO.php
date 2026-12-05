@@ -1,7 +1,7 @@
 <?php
 namespace Model\Usuario;
 
-use BooleanEnum;
+use src\Utils\Enums\BooleanEnum;
 use DAO\DAOFactory;
 use Exception;
 use Model\Usuario\Usuario;
@@ -9,11 +9,6 @@ use PDOException;
 use src\config\DataBase;
 use Model\Usuario\UsuarioInterfaceDAO;
 use Model\Usuario\UsuarioFactory;
-
-require_once 'src/Model/Usuario/UsuarioInterfaceDAO.php';
-require_once 'src/Utils/Enums/BooleanEnum.php';
-require_once 'src/Model/Usuario/UsuarioFactory.php';
-require_once 'src/Model/Usuario/UsuarioFilters.php';
 
 /**
  * Classe UsuarioDAO

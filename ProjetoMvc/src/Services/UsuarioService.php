@@ -1,5 +1,7 @@
 <?php 
 
+namespace src\Services;
+
 use DAO\DAOFactory;
 use Model\Usuario\Usuario;
 use Model\Usuario\UsuarioDAO;
@@ -7,10 +9,9 @@ use Model\Usuario\UsuarioFilters;
 use Model\Usuario\UsuarioFactory;
 use Model\Usuario\UsuarioEstatisticaDAO;
 use Model\Usuario\TipoUsuarioEnum;
-
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Model/Usuario/TipoUsuarioEnum.php';
-require_once 'src/Utils/Managers/SessionManager.php';
+use src\Utils\Managers\SessionManager;
+use InvalidArgumentException;
+use Exception;
 
 /**
  * Classe responsavel por centralizar as regras e 

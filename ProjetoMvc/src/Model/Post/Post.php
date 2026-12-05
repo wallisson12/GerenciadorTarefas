@@ -3,7 +3,7 @@ namespace Model\Post;
 
 use DAO\DAOFactory;
 use Model\Usuario\Usuario;
-use BooleanEnum;
+use src\Utils\Enums\BooleanEnum;
 
 /**
  * Classe Post

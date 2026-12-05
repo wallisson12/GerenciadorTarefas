@@ -4,9 +4,7 @@ namespace src\middlewares;
 
 use Model\Usuario\TipoUsuarioEnum;
 use src\controllers\ForbiddenController;
-use SessionManager;
-
-require_once 'src/controllers/ForbiddenController.php';
+use src\Utils\Managers\SessionManager;
 
 class RoleMiddleware{
 

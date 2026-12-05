@@ -1,12 +1,13 @@
 <?php
 
+namespace src\Services;
+
 use DAO\DAOFactory;
 use Model\Card\CardFactory;
 use Model\Card\CardFilters;
 use Model\Card\Card;
-
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Model/Card/Card.php';
+use InvalidArgumentException;
+use Exception;
 
 /*
  * Classe CardService

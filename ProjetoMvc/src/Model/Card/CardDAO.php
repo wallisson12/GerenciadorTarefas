@@ -7,15 +7,8 @@ use Model\Card\CardFilters;
 use PDOException;
 use src\config\DataBase;
 use Model\Card\CardDAOInterface;
-use BooleanEnum;
+use src\Utils\Enums\BooleanEnum;
 use Model\Post\PostFactory;
-
-require_once 'src/Model/Card/Card.php';
-require_once 'src/Model/Card/CardFilters.php';
-require_once 'src/Model/Card/CardDAOInterface.php';
-require_once 'src/Model/Card/CardFactory.php';
-require_once 'src/Model/Post/PostFactory.php';
-require_once 'src/Utils/Enums/BooleanEnum.php';
 
 class CardDAO implements CardDAOInterface {
 

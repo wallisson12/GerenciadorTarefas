@@ -4,10 +4,7 @@ namespace Model\Card;
 
 use DAO\DAOFactory;
 use Model\Card\CardDAO;
-use BooleanEnum;
-
-require_once 'src/DAO/DAOFactory.php';
-require_once 'src/Model/Card/CardDAO.php';
+use src\Utils\Enums\BooleanEnum;
 
 /**
  * Classe Card

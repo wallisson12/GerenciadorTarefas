@@ -1,9 +1,7 @@
 <?php
 namespace src\controllers;
 
-use View;
-
-require_once 'src/Utils/CarregarViews/View.php';
+use src\Utils\CarregarViews\View;
 
 class ForbiddenController {
 

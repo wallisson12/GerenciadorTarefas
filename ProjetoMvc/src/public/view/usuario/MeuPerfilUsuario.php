@@ -1,4 +1,6 @@
 <?php
+    use src\Utils\CarregarViews\View;
+
     /** 
      *  @var Usuario $oUsuario
      *  @var array $aEstatisticasUsuario

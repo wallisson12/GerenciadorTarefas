@@ -2,15 +2,11 @@
 
 namespace src\controllers;
 
-use PostService;
 use Exception;
-use Mensagens;
-use View;
-use CardService;
-
-require_once 'src/Services/PostService.php';
-
-
+use src\helpers\Mensagens;
+use src\Services\CardService;
+use src\Services\PostService;
+use src\Utils\CarregarViews\View;
 
 /**
  * Classe PostController
