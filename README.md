@@ -20,7 +20,7 @@ Aplicação web de gerenciamento de tarefas organizada em **cards** e **posts**.
 
 ## Arquitetura e organização
 
-O projeto utiliza um **MVC customizado**, complementado por camadas de serviço, persistência e middlewares. A estrutura prioriza responsabilidades separadas; não é uma implementação estrita de Clean Architecture.
+O projeto utiliza um **MVC customizado**, complementado por camadas de serviço, persistência e middlewares, priorizando responsabilidades separadas.
 
 ```mermaid
 flowchart TD
