@@ -6,7 +6,8 @@
 
 Aplicação web de gerenciamento de tarefas organizada em **cards** e **posts**. O projeto demonstra uma arquitetura MVC em PHP, separação de responsabilidades por camadas, autenticação e autorização por perfil.
 
-> Projeto de portfólio desenvolvido para praticar desenvolvimento full stack e organização de aplicações PHP.
+> Projeto de portfólio desenvolvido para praticar o desenvolvimento full stack de um projeto **legado sem framework**, realizando a configuração, separação de responsabilidades, autenticação e autorização de forma manual.
+
 
 ## Funcionalidades
 
